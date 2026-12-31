@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://w3.org"
+  xmlns:f="http://jcp.org"
+  xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:p="jakarta.faces.passthrough">
+<f:param html lang="pt-br">	
+<h:outputText head>
+	<meta name="keywords" content="HTML, CSS, JAVASCRIPT, PHP" />
+        <meta name="ENVIAR" content="página web conjunto de imagens" />
+        <meta name="author:Ednilson Alves Ribeiro" properly="Republica Federativa do Brasil" content="Licença_Properly" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="Content-Type" content="text/html" charset="UTF-8" />
+        <meta http-equiv="refresh" content="30" />
+	<meta charset="utf-8" lang="Pt-Br" />
+	<meta name="author:Ednilson" date="202610" /> 
+	<link rel="stylesheet" type="text/css" href="/enviar/dfe.css" media="all" />
+	<outputStylesheet library="css" name="/enviar/dfe.css" />
+	<title>Índice</title>
+	</h:outputText head>
+
+<ui:composition body>
+<h:outputText header><h1>BEM VINDO AO PORTAL ENVIAR</h1></h:header>
+<h2>FAÇA A SUA ESCOLHA VEJA AS IMAGNES ! DEPOIS NAVEGUE PELO LINK ATÉ O FORMULÁRIO</h2>
+
+<ui:include section>
+	<h3>VEJA O HISTÓRICO DE CADA IMAGEM</h3>
+	<p><b>Navegue pela página e escolha pela imagem. É Necessário preencher o formulário antes de enviar.</b></p>
+</ui:include section>
+<ui:include caption>
+<h:outputText div class="nova">
+<h:outputLabel figure>
+  <img src="///enviar/1.jpg" alt="1">
+  <figcaption id=" + '-' + " value="date-legend">Concursado_001</figcaption>
+</h:outputLabel figure>
+
+<h:outputLabel figure>
+  <img src="///enviar/2.jpg" alt="2">
+  <figcaption id=" +'-' + " value="data-legend">Concursado_002</figcaption>
+</h:autputLabel figure>
+
+<h:outputLabel figure>
+  <img src="///enviar/3.jpg" alt="3">
+  <figcaption id=" + '-' + " value="date-legend">Concursado_003</figcaption>
+</h:autputLabel figure>
+
+<h:outputLabel figure>
+  <img src="///enviar/4.jpg" alt="4">
+  <figcaption id=" + '-' + " value="data-legend">Concursado_004</figcaption>
+</h:autoputLabel figure>
+</h:outputText div>
+
+</ui:include caption>
+
+<h:outputText div class="topnav">
+<h:outputText menu>
+ <h:outputLabel nav>
+        <li>
+                <li><a href="///enviar/form.html">AGORA IREMOS ATÉ O FORMULÁRIO PARA CONFIRMAR A ESCOLHA.</a></li>
+        </li>
+ </h:nav>
+</h:menu>
+</h:div>
+
+<ui:include footer><h:div class="rodape">&copy2018-Direitos Reservados-Licença Properly</h:div></ui:include footer>
+</ui:composition body>
+</f:param html>
