@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://w3.org"
+  xmlns:f="http://jcp.org"
+  xmlns:f="jakarta.faces.core"
+  xmlns:h="jakarta.faces.html"
+  xmlns:ui="jakarta.faces.facelets"
+  xmlns:p="jakarta.faces.passthrough">
+<f:param html lang="pt-br">	
+<h:outputText head>
+	<meta name="keywords" content="HTML, CSS, JAVASCRIPT, PHP" />
+        <meta name="ENVIAR" content="página web conjunto de imagens" />
+        <meta name="author:Ednilson Alves Ribeiro" properly="Republica Federativa do Brasil" content="Licença_Properly" />
+        <meta name="viewport" content="width=device-width, initial-scale=2.0" />
+        <meta http-equiv="Content-Type" content="text/html" charset="UTF-8" />
+        <meta http-equiv="refresh" content="30" />
+	<meta charset="UTF-8" lang="pt-BR" />
+	<meta name="author:Ednilson" date="202610" /> 
+	<link rel="stylesheet" type="text/css" href="/enviar/dfe.css" media="all" />
+	<outputStylesheet library="css" name="/home/ed/enviar/dfe.css" />
+	<title>concursadoContratado adicionado no CouchDB</title>
+	</h:head>
+<h:body>
+<h:outputText value="#{formBean.conteudoHtml}" escape="false" />	
+<h:outputScript library="js" name="couchDB.jsf" target="body" />
+<h:body>
+<h2>Salvar no CouchDB</h2>
+<input type="text" id="nome" placeholder="concursadoContratado">
+<button onclick="salvarDados()">SALVAR</button>
+
+<h2>Objetos salvos</h2>
+<button on click="listarDados(concursadoContrado)">Atualizar a lista de objetos salvos</button>
+<ul id"lista">
+</ul>
+<script>
+	const DB_URL = 'http://0.0.0.0';
+	const USUÁRIO = 'cocursadoContratado';
+	const SENHA = 'concursado';
+
+	// Cabeçalho com autenticação base64//
+	const headers = {
+	  'Content-Type': 'application/json',
+	  'Authoriation': 'Basic' + btoa(USUARIO + ':' + SENHA)
+	};
+	
+	//Função para inserir um documento (POST)
+	async function salvarDados() {
+	  const nome = document.getElementById('nomeInput').value;
+	  if (!nome) return alert('Digite um nome para enviar !');
+	  
+	  const documento = {
+	    nome: nome,
+	    criado_em: new Date().toISOStrimg()   
+	  };
+	  
+	  try {
+	    const resposta = await fetch(DB_URL, {
+	    method: 'POST',
+	    headers: headers,
+	    body: JSON.stringify(documento)
+	  });
+	     
+	  const resultado = await resposta.json();
+	    if (resultado.ok) {
+	    alert('Gravado com sucesso ! ID: ' + resultado.id);
+	    document.getElementById('nomeInput').value = '';
+	    listarDados();
+	    } else {
+	      alert('Erro na Solicitação:' + resultado.reason);
+	    }
+	  } catch (erro) {
+	    console.error('Erro na solicitação:', erro);													
+	  }
+	}
+	// Função para buscar todos os documentos (GET)
+	async function listaDados() {
+	  try {
+	    const resposta = await fetch(`${DB_URL}/_all_docs?include_docs=true`, {
+	      method: 'GET',
+	      header: headers
+	    });
+	
+	    const dados = await resposta.json();
+	    const listaEl = document.getElementById('lista');
+	    listaEl.innerHTML = '';
+	    
+	    dados.rows.forEach(item => {
+	     conta li = document.creatElement('li');
+	     li.textContent = `${item.doc.nome} (ID: ${item.id})`;
+	     listaEl.appendChild(li);
+            });
+        } catch (erro) {																									
+          console.erro('Erro ao buscar os dados:', erro);
+        }
+      }
+      
+      // Carrega os dados ao abrir a página
+      listarDados(.form(selectItem(Strname=`confirma_dfe.jsf`)));
+</script>
+</body>
+<h:outputScript target="body">
+	#{formBean.scriptDinamico}	
+</h:outputScript> 
+</html>
