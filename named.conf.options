@@ -1,0 +1,53 @@
+acl "rede-local"{
+	127.0.0.0/8;
+	192.168.4.0/24;
+	fd00:4::0/64;
+};
+
+options {
+	directory "/var/cache/bind";
+
+	// If there is a firewall between you and nameservers you want
+	// to talk to, you may need to fix the firewall to allow multiple
+	// ports to talk.  See http://www.kb.cert.org/vuls/id/800113
+	listen-on port 53 {
+		127.0.0.1; 192.168.4.2;
+		
+	};
+	listen-on-v6 port 53 {
+		none;
+		fd00:4::0/64;
+};
+	recursion yes;
+	allow-query { rede-local; };
+	allow-recursion {rede-local; };
+	allow-tranasfer { none; fd00:4::0/64; };
+
+	// If your ISP provided one or more IP addresses for stable 
+	// nameservers, you probably want to use them as forwarders.  
+	// Uncomment the following block, and insert the addresses replacing 
+	// the all-0's placeholder.
+
+        forwarders {
+	// 0.0.0.0;
+	// CloudFlare	
+ 	1.1.1.1;
+	1.0.0.1;
+	2606:4700:4700::1111;
+	2606:4700:4700::1001;
+	
+	// gov.br	
+	161.148.164.31;
+	2804:151:3:2:161:148:164:31;
+	 };
+	forward only;
+	
+	//========================================================================
+	// If BIND logs error messages about the root key being expired,
+	// you will need to update your keys.  See https://www.isc.org/bind-keys
+	//========================================================================
+	dnssec-validation auto;
+
+	listen-on-v6 port 53 { any; };
+};
+

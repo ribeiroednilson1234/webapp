@@ -1,0 +1,28 @@
+//aquivo de zona direta para empresa em rede local
+//zone
+$TTL 	86400
+@	IN	SOA	ns1.enviar.lan admin.enviar.lan (
+			2026122501 ; Serial (AAAAMMDDNN)
+			3600	   ; Refresh
+			900	   ; Retry
+			604800     ; Expire
+			86400 )    ; Negative Cache TTL
+
+; Servidor de nomes
+@	IN	NS	ns1.enviar.lan.
+
+; Registros A
+ns1	IN 	A 	192.168.4.2
+gw	IN	A	192.168.4.1
+app	IN	A	192.168.4.4
+
+; Registros AAAA
+ns1	IN	AAAA	fd00:2::2
+gw	IN	AAAA	fd00:1::1
+app	IN	AAAA	fd00:4::4
+
+; Apontamento do servidor de banco de dados (usar ULA fd00::/8 para rede interna)
+bd	IN	AAAA 	fd00:2::8
+
+; Apelidos (CNAME)
+intranet IN	app.enviar.lan.	

@@ -1,0 +1,19 @@
+//aquivo de zona reversa para empresa em rede local
+//zone
+$TTL    86400
+@       IN      SOA     ns1.enviar.lan admin.enviar.lan (
+                        2026122501 ; Serial (AAAAMMDDNN)
+                        3600       ; Refresh
+                        900        ; Retry
+                        604800     ; Expire
+                        86400 )    ; Negative Cache TTL
+
+; Servidor de nomes
+@       IN      NS      ns1.enviar.lan.
+
+; Registros PTR (Apenas o ultimo octeto)
+1	IN 	PTR	gw.enviar.lan.
+2	IN	PTR	ns1.enviar.lan.
+4	IN	PTR	app.enviar.lan.
+0.2.0.0.0.0.0.0.0.0.0.0.0.0.0.0 IN PTR db.lan.enviar.
+
